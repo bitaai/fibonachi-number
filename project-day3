@@ -1,0 +1,97 @@
+import time
+
+def fibonacci_recursive(n):
+    """  recursive  method (for small n)   """
+    if n <= 1:
+        return n
+    return fibonacci_recursive(n-1) + fibonacci_recursive(n-2)
+
+def fibonacci_dynamic(n):
+    """  dynamic method (for large n)"""
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n+1):
+        a, b = b, a+b
+    return b
+
+def show_sequence(n):
+    ""display the first n Fibonacci numbers  """
+    if n <= 0:
+        print(".  The number must be positive ")
+        return
+    sequence = []
+    a, b = 0, 1
+    for _ in range(n):
+        sequence.append(str(a))
+        a, b = b, a+b
+    print(f" Fibonacci prime{n} عدد : ")
+    print(", ".join(sequence))
+
+def main():
+    while True:
+        print("\n" + "="*40)
+        print(" Fibonacci sequence  ")
+        print("1. display n prime number")
+        print("2. Finding the n th number (recursive) ")
+        print("3. finding the nth number (dynamic) ")
+        print("4.   Speed ​​comparison of the two methods ")
+        print("5. Exit ")
+        print("="*40)
+        
+        choice = input("selection(1-5):  ")
+        
+        if choice == '5':
+            print(" good bey!")
+            break
+        
+        try:
+            n = int(input("please enter count or index : "))
+            if n < 0:
+                print("the number must not be negative .")
+                continue
+        except ValueError:
+            print("  please enter a valid number.")
+            continue
+        
+        if choice == '1':
+            show_sequence(n)
+        
+        elif choice == '2':
+            if n > 30:
+                print("the recursive method is too slow for large numbers.!")
+            start = time.time()
+            result = fibonacci_recursive(n)
+            elapsed = time.time() - start
+            print(f" {n}th Fibonacci number = {result}")
+            print(f" execution time: {elapsed:.6f} seconds ")
+        
+        elif choice == '3':
+            start = time.time()
+            result = fibonacci_dynamic(n)
+            elapsed = time.time() - start
+            print(f" fibonacci number = {result}")
+            print(f" execution time: {elapsed:.6f} seconds  ")
+        
+        elif choice == '4':
+            if n > 35:
+                print(" the recursive method is very slow for n>35, it may take several seconds.")
+            print(f"calculating the {n}th Fibonacci number using two methods   :  ")
+            
+            start = time.time()
+            r = fibonacci_recursive(n)
+            t_rec = time.time() - start
+            
+            start = time.time()
+            d = fibonacci_dynamic(n)
+            t_dyn = time.time() - start
+            
+            print(f"  returned: {r} (time: {t_rec:.6f} seconds)") 
+            print(f"  dynamic: {d} (time: {t_dyn:.6f} seconds)") 
+            print(f" the dynamic method is {t_rec/t_dyn:.2f} times faster!" if t_dyn > 0 else ")
+        
+        else:
+            print("  invalid selection   ")
+
+if __name__ == "__main__":
+    main()
